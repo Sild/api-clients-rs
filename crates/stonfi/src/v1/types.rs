@@ -70,6 +70,9 @@ pub struct Pool {
     pub collected_token0_protocol_fee: String,
     pub collected_token1_protocol_fee: String,
     pub deprecated: bool,
+    /// Whether this pool is locked. Defaults to false when omitted by the API.
+    #[serde(default)]
+    pub is_locked: bool,
     pub lp_fee: String,
     pub lp_price_usd: String,
     pub lp_total_supply: String,
@@ -88,6 +91,9 @@ pub struct Pool {
 #[non_exhaustive]
 pub struct Router {
     pub address: String,
+    /// Whether this router is locked. Defaults to false when omitted by the API.
+    #[serde(default)]
+    pub is_locked: bool,
     pub major_version: i64,
     pub minor_version: i64,
     pub pool_creation_enabled: bool,

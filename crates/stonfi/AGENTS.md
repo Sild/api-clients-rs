@@ -58,6 +58,10 @@ live response before changing client code.
 
 Known recent contract observations:
 
+- `Pool::is_locked` and `Router::is_locked` are booleans that default to
+  `false` when omitted by the API (observed for v1 pools). All pool/router
+  response wrappers share these models.
+
 - `/v1/pools` accepts no query parameters. `PoolsParams::dex_v2` is retained
   for downstream source compatibility but must not be serialized or sent.
 - Native TON metadata has returned `display_name = "Gram"` and

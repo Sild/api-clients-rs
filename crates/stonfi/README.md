@@ -121,3 +121,7 @@ compatibility, but the client does not send the value.
 
 Live API tests hit STON.fi directly. Asset metadata, pool counts, prices,
 transaction state, and optional transaction fields can drift with upstream data.
+
+`Pool::is_locked` and `Router::is_locked` expose the upstream boolean lock status
+in single-object and list responses. Both default to `false` when omitted by the
+API, as happens for some v1 pools.
