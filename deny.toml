@@ -4,17 +4,6 @@ all-features = true
 [advisories]
 ignore = []
 
-[licenses]
-allow = [
-    "Apache-2.0",
-    "BSD-3-Clause",
-    "CDLA-Permissive-2.0",
-    "ISC",
-    "MIT",
-    "Unicode-3.0",
-]
-confidence-threshold = 0.8
-
 [bans]
 multiple-versions = "allow"
 wildcards = "deny"

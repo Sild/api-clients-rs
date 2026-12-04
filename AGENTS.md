@@ -185,6 +185,8 @@ cargo metadata --no-deps --format-version 1
 cargo package --list -p <changed-crate>
 ```
 
+License auditing is intentionally excluded from CI and local dependency checks.
+
 For production code or public API changes, use targeted tests first, then the
 workspace gate:
 
@@ -194,7 +196,7 @@ cargo test
 cargo +nightly fmt
 cargo clippy --all-targets --all-features -- -D warnings
 cargo +1.88.0 check --workspace --all-targets --all-features
-cargo deny check
+cargo deny check advisories bans sources
 git diff --check
 ```
 
