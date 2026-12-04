@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.3](https://github.com/Sild/api-clients-rs/compare/stonfi_api_client-v0.9.2...stonfi_api_client-v0.9.3) - 2026-12-04
+
+### Other
+
+- support pool router lock status
+
 ## [0.9.2](https://github.com/Sild/api-clients-rs/compare/stonfi_api_client-v0.9.1...stonfi_api_client-v0.9.2) - 2026-12-04
 
 ### Other
