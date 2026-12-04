@@ -58,9 +58,10 @@ live response before changing client code.
 
 Known recent contract observations:
 
-- `Pool::is_locked` and `Router::is_locked` are booleans that default to
-  `false` when omitted by the API (observed for v1 pools). All pool/router
-  response wrappers share these models.
+- `Pool::is_locked` reports only the pool's lock status; `Pool::router_is_locked`
+  reports its router's lock status and is only returned by the API when `true`.
+  Both fields and `Router::is_locked` default to `false` when omitted.
+  All pool/router response wrappers share these models.
 
 - `/v1/pools` accepts no query parameters. `PoolsParams::dex_v2` is retained
   for downstream source compatibility but must not be serialized or sent.

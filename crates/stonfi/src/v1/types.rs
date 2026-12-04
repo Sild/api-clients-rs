@@ -82,6 +82,9 @@ pub struct Pool {
     pub reserve0: String,
     pub reserve1: String,
     pub router_address: String,
+    /// Whether this pool's router is locked. Defaults to false when omitted by the API.
+    #[serde(default)]
+    pub router_is_locked: bool,
     pub token0_address: String,
     pub token1_address: String,
 }
