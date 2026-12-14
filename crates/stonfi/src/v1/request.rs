@@ -16,6 +16,12 @@ pub enum V1Request {
     AssetsSearch(AssetsSearchParams),
     #[from(skip)]
     Asset(String),
+    #[from(skip)]
+    BcmmAssets(BcmmParams),
+    #[from(skip)]
+    BcmmFactories,
+    #[from(skip)]
+    BcmmPools(BcmmParams),
     Farms(FarmsParams),
     #[from(skip)]
     Farm(String),
@@ -94,6 +100,39 @@ impl AssetsSearchParams {
             wallet_address: None,
         }
     }
+}
+
+/// Status filter for initialized BCMM pools. Responses can also be uninitialized.
+#[derive(Serialize, Clone, Copy, Debug, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+#[non_exhaustive]
+pub enum BcmmPoolQueryStatus {
+    Bonding,
+    Bonded,
+}
+
+/// Shared filters for [`V1Request::BcmmAssets`] and [`V1Request::BcmmPools`].
+/// All time bounds are exclusive Unix timestamps in seconds.
+#[serde_with::skip_serializing_none]
+#[derive(Serialize, Clone, Default, Setters)]
+#[setters(prefix = "with_", strip_option)]
+#[non_exhaustive]
+pub struct BcmmParams {
+    /// Launched (non-quote) asset address.
+    pub asset_address: Option<String>,
+    pub pool_address: Option<String>,
+    pub factory_address: Option<String>,
+    pub creator_address: Option<String>,
+    pub launchpad_address: Option<String>,
+    pub status: Option<BcmmPoolQueryStatus>,
+    pub created_before: Option<i64>,
+    pub created_after: Option<i64>,
+    pub bonded_before: Option<i64>,
+    pub bonded_after: Option<i64>,
+}
+
+impl BcmmParams {
+    pub fn new() -> Self { Self::default() }
 }
 
 #[serde_with::skip_serializing_none]

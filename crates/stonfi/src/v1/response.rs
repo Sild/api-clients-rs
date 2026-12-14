@@ -5,7 +5,7 @@
 
 use crate::v1::request::LiquidityProvisionType;
 use crate::v1::types::{
-    Asset, AssetFeeStats, DexStats, Farm, FeeAccrual, FeeWithdrawal, Pool, PoolStats, QueryAsset, Router,
+    Asset, AssetFeeStats, BcmmFactory, DexStats, Farm, FeeAccrual, FeeWithdrawal, Pool, PoolStats, QueryAsset, Router,
     StatsOperationInfo, SwapStatus, TransactionActionTree, TxId, WalletFeeVault, WalletOperationInfo, WalletStakeNft,
     WalletTransactionId,
 };
@@ -35,6 +35,11 @@ pub enum V1Response {
     AssetsQuery(AssetsQueryResponse),
     AssetsSearch(AssetsSearchResponse),
     Asset(AssetResponse),
+    #[from(skip)]
+    BcmmAssets(AssetsQueryResponse),
+    BcmmFactories(BcmmFactoriesResponse),
+    #[from(skip)]
+    BcmmPools(PoolsResponse),
     Farms(FarmsResponse),
     Farm(FarmResponse),
     #[from(skip)]
@@ -105,6 +110,13 @@ pub struct AssetsSearchResponse {
 #[non_exhaustive]
 pub struct AssetResponse {
     pub asset: Asset,
+}
+
+#[derive(Deserialize, Debug, Clone, Default, Setters)]
+#[setters(prefix = "with_", strip_option)]
+#[non_exhaustive]
+pub struct BcmmFactoriesResponse {
+    pub factory_list: Vec<BcmmFactory>,
 }
 
 #[derive(Deserialize, Debug, Clone, Default, Setters)]

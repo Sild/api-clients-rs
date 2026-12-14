@@ -1,4 +1,4 @@
-use anyhow::Result;
+use anyhow::{Context, Result};
 use api_clients_core::Executor;
 use std::sync::Arc;
 use std::time::Duration;
@@ -14,6 +14,7 @@ fn init_env() -> Result<StonfiApiClient> {
 }
 
 const WALLET_ADDRESS_WITH_POSITIONS: &str = "EQCariTouRoqxeqB9rVsXlSK5ML1XQW-QNxzzj4VXiQl9Vix";
+const STAGE_API_V1_URL: &str = "https://api-stage.ston.fi/v1";
 
 #[tokio::test]
 async fn test_swap_simulate_new_defaults_to_dex_v2() -> Result<()> {
@@ -92,6 +93,49 @@ async fn test_asset() -> Result<()> {
     assert_eq!(response.asset.contract_address, ton_addr);
     assert_eq!(response.asset.display_name, Some("Gram".to_string()));
     assert_eq!(response.asset.symbol, "GRAM");
+    Ok(())
+}
+
+#[tokio::test]
+async fn test_bcmm_pools_and_assets() -> Result<()> {
+    let client = StonfiApiClient::builder().with_api_url(STAGE_API_V1_URL.to_string()).build()?;
+    let pools = unwrap_response!(BcmmPools, client.v1.exec(V1Request::BcmmPools(BcmmParams::new())).await?)?;
+    let pool = pools.pool_list.first().context("no BCMM pools on stage")?;
+    let bcmm = pool.bcmm.as_ref().context("missing BCMM pool info")?;
+    let asset = if bcmm.quote_is_token0 {
+        &pool.token1_address
+    } else {
+        &pool.token0_address
+    };
+
+    let params = BcmmParams::new().with_pool_address(pool.address.clone());
+    let assets = unwrap_response!(BcmmAssets, client.v1.exec(V1Request::BcmmAssets(params)).await?)?;
+    let [launched] = assets.asset_list.as_slice() else {
+        anyhow::bail!("expected one launched asset for the selected pool");
+    };
+    assert_eq!(&launched.contract_address, asset);
+
+    let params = BcmmParams::new().with_asset_address(asset.clone());
+    let filtered = unwrap_response!(BcmmPools, client.v1.exec(V1Request::BcmmPools(params)).await?)?;
+    assert!(filtered.pool_list.iter().any(|p| p.address == pool.address));
+    assert!(filtered.pool_list.iter().all(|p| p.token0_address == *asset || p.token1_address == *asset));
+
+    let response = unwrap_response!(Pool, client.v1.exec(V1Request::Pool(pool.address.clone())).await?)?;
+    let details = response.pool.bcmm.context("missing BCMM info in single pool response")?;
+    assert_eq!(details.quote_is_token0, bcmm.quote_is_token0);
+    assert_eq!(details.factory_address, bcmm.factory_address);
+    Ok(())
+}
+
+#[tokio::test]
+async fn test_bcmm_factories() -> Result<()> {
+    let client = StonfiApiClient::builder().with_api_url(STAGE_API_V1_URL.to_string()).build()?;
+    let response = unwrap_response!(BcmmFactories, client.v1.exec(V1Request::BcmmFactories).await?)?;
+    let factory = response.factory_list.first().context("no BCMM factories on stage")?;
+    assert!(!factory.address.is_empty());
+    let limits = &factory.creation_limits;
+    assert!(limits.total_fee_bps.min <= limits.total_fee_bps.max);
+    assert!(!limits.bonding_threshold_bps.min.is_empty());
     Ok(())
 }
 

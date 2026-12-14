@@ -56,8 +56,13 @@ pub struct QueryAsset {
     pub extensions: Option<Vec<String>>,
     pub kind: String,
     pub meta: Option<Meta>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub native_apr: Option<f64>,
     pub pair_priority: Option<i64>,
     pub popularity_index: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<String>,
+    #[serde(default)]
     pub tags: Vec<String>,
     pub wallet_address: Option<String>,
 }
@@ -67,6 +72,10 @@ pub struct QueryAsset {
 #[non_exhaustive]
 pub struct Pool {
     pub address: String,
+    /// Bonding details when supplied by the API, including on regular pool lookups.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[setters(into)]
+    pub bcmm: Option<Box<BcmmPoolInfo>>,
     pub collected_token0_protocol_fee: String,
     pub collected_token1_protocol_fee: String,
     pub deprecated: bool,
@@ -76,6 +85,7 @@ pub struct Pool {
     pub lp_fee: String,
     pub lp_price_usd: String,
     pub lp_total_supply: String,
+    /// USD value of LP-owned reserves, excluding BCMM integral liquidity.
     pub lp_total_supply_usd: String,
     pub protocol_fee: String,
     pub protocol_fee_address: String,
@@ -85,8 +95,81 @@ pub struct Pool {
     /// Whether this pool's router is locked. Defaults to false when omitted by the API.
     #[serde(default)]
     pub router_is_locked: bool,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub tags: Vec<String>,
     pub token0_address: String,
     pub token1_address: String,
+}
+
+/// Lifecycle state reported in [`BcmmPoolInfo`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+#[non_exhaustive]
+pub enum BcmmStatus {
+    #[default]
+    Uninitialized,
+    Bonding,
+    Bonded,
+}
+
+/// BCMM-specific state. Amounts retain the API's decimal string representation.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default, Setters)]
+#[setters(prefix = "with_", strip_option)]
+#[non_exhaustive]
+pub struct BcmmPoolInfo {
+    pub status: BcmmStatus,
+    pub quote_is_token0: bool,
+    pub virtual_quote_reserve: String,
+    pub bonding_quote_amount: String,
+    pub integral_liquidity: String,
+    pub expect_first_buy: bool,
+    pub first_buy_quote_amount: String,
+    pub creator_address: Option<String>,
+    pub launchpad_address: Option<String>,
+    pub creator_share_bps: u32,
+    pub creator_fee_quote: String,
+    pub launchpad_fee_quote: String,
+    pub factory_address: Option<String>,
+    /// Initialization time in Unix seconds.
+    pub created_at: Option<i64>,
+    /// Bonding completion time in Unix seconds.
+    pub bonded_at: Option<i64>,
+    /// Pool-wide token0 reserve backing LP tokens, in atomic units.
+    pub user_reserve0: String,
+    /// Pool-wide token1 reserve backing LP tokens, in atomic units.
+    pub user_reserve1: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default, Setters)]
+#[setters(prefix = "with_", strip_option)]
+#[non_exhaustive]
+pub struct BcmmFactory {
+    pub address: String,
+    pub router_address: String,
+    pub enabled: bool,
+    pub protocol_fee_share_bps: u32,
+    pub creation_limits: BcmmCreationLimits,
+}
+
+/// Factory limits for creating a BCMM pool.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default, Setters)]
+#[setters(prefix = "with_", strip_option)]
+#[non_exhaustive]
+pub struct BcmmCreationLimits {
+    pub mint_amount: BcmmBounds<String>,
+    pub virtual_quote_amount: BcmmBounds<String>,
+    /// Bonding threshold in basis points of the virtual quote reserve.
+    pub bonding_threshold_bps: BcmmBounds<String>,
+    pub total_fee_bps: BcmmBounds<u32>,
+    pub creator_share_bps: BcmmBounds<u32>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default, Setters)]
+#[setters(prefix = "with_", strip_option)]
+#[non_exhaustive]
+pub struct BcmmBounds<T> {
+    pub min: T,
+    pub max: T,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default, Setters)]
