@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.4](https://github.com/Sild/api-clients-rs/compare/stonfi_api_client-v0.9.3...stonfi_api_client-v0.9.4) - 2026-12-14
+
+### Other
+
+- support BCMM pool details and discovery endpoints ([#58](https://github.com/Sild/api-clients-rs/pull/58))
+
 ## [0.9.3](https://github.com/Sild/api-clients-rs/compare/stonfi_api_client-v0.9.2...stonfi_api_client-v0.9.3) - 2026-12-04
 
 ### Other
