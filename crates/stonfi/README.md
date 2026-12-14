@@ -42,7 +42,38 @@ match response {
 # }
 ```
 
-Use `ExportApiClient` for public export feeds:
+### BCMM pools
+
+Use `V1Request::BcmmPools` for BCMM discovery. Both this endpoint and ordinary
+pool lookups expose optional `Pool::bcmm` details. The `user_reserve0` and
+`user_reserve1` amounts are pool-wide reserves backing LP tokens.
+
+```rust,no_run
+use stonfi_api_client::api_client::StonfiApiClient;
+use stonfi_api_client::v1::{BcmmParams, BcmmPoolQueryStatus, V1Request, V1Response};
+
+# async fn example() -> Result<(), Box<dyn std::error::Error>> {
+let client = StonfiApiClient::builder().build()?;
+let filters = BcmmParams::new().with_status(BcmmPoolQueryStatus::Bonding);
+let response = client.v1.exec(V1Request::BcmmPools(filters)).await?;
+if let V1Response::BcmmPools(pools) = response {
+    for pool in pools.pool_list {
+        if let Some(info) = pool.bcmm {
+            println!("{} has virtual quote reserve {}", pool.address, info.virtual_quote_reserve);
+        }
+    }
+}
+# Ok(())
+# }
+```
+
+`V1Request::BcmmAssets` uses the same filters and returns launched assets as
+`QueryAsset` values. Time filters use exclusive Unix timestamps in seconds.
+The status filter accepts `Bonding` and `Bonded`. Pool responses can also
+report `Uninitialized`. Use `V1Request::BcmmFactories` without filters to
+retrieve factory addresses, fee shares and creation limits.
+
+### Public export feeds
 
 ```rust,no_run
 use stonfi_api_client::api_client::StonfiApiClient;
@@ -68,6 +99,9 @@ match response {
 | AMM   | /v1/assets/query                              | ✅        |
 | AMM   | /v1/assets/search                             | ✅        |
 | AMM   | /v1/assets/{addr_str}                         | ✅        |
+| BCMM  | /v1/bcmm/assets                               | ✅        |
+| BCMM  | /v1/bcmm/factories                            | ✅        |
+| BCMM  | /v1/bcmm/pools                                | ✅        |
 | AMM   | /v1/farms                                     | ✅        |
 | AMM   | /v1/farms/by_pool/{pool_addr_str}             | ✅        |
 | AMM   | /v1/farms/{addr_str}                          | ✅        |

@@ -1,5 +1,7 @@
 mod request;
 mod response;
+#[cfg(test)]
+mod tests;
 mod types;
 
 use api_clients_core::{ApiClientsResult, Executor};
@@ -42,6 +44,15 @@ impl V1ApiClient {
             },
             V1Request::Asset(addr) => {
                 V1Response::Asset(self.executor.exec_get(&format!("assets/{addr}")).await?)
+            },
+            V1Request::BcmmAssets(params) => {
+                V1Response::BcmmAssets(self.executor.exec_get_extra("bcmm/assets", params, &[]).await?)
+            },
+            V1Request::BcmmFactories => {
+                V1Response::BcmmFactories(self.executor.exec_get("bcmm/factories").await?)
+            },
+            V1Request::BcmmPools(params) => {
+                V1Response::BcmmPools(self.executor.exec_get_extra("bcmm/pools", params, &[]).await?)
             },
             V1Request::Farms(params) => {
                 V1Response::Farms(self.executor.exec_get_extra("farms", params, &[]).await?)

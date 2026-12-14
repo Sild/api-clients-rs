@@ -16,8 +16,8 @@ Root guidance applies to the whole workspace. Also read the crate-local
 
 - `api_clients_core` (`crates/core/`): shared HTTP executor, retry setup, and
   common error/result types.
-- `stonfi_api_client` (`crates/stonfi/`): REST wrapper for STON.fi API v1 and
-  public export endpoints.
+- `stonfi_api_client` (`crates/stonfi/`): REST wrapper for STON.fi API v1,
+  including BCMM assets, factories and pools, and public export endpoints.
 - `stonks_api_client` (`crates/stonks/`): REST wrapper for Stonks public-token
   metadata, batch jetton metadata, and Virtual Pool address discovery.
 - `dedust_api_client` (`crates/dedust/`): REST wrapper for the DeDust asset

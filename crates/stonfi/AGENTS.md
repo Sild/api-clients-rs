@@ -65,6 +65,10 @@ Known recent contract observations:
 
 - `/v1/pools` accepts no query parameters. `PoolsParams::dex_v2` is retained
   for downstream source compatibility but must not be serialized or sent.
+- Use `V1Request::BcmmPools` or `V1Request::BcmmAssets` explicitly with the
+  shared `BcmmParams` filters. Factories take no parameters. Keep `Pool::bcmm`
+  optional across all pool responses. BCMM live tests use stage because the
+  production lists can be empty.
 - Native TON metadata has returned `display_name = "Gram"` and
   `symbol = "GRAM"`.
 - Old transaction query fixtures may return no `tx_id`; avoid unwrapping
