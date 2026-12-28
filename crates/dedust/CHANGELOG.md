@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.4](https://github.com/Sild/api-clients-rs/compare/dedust_api_client-v0.7.3...dedust_api_client-v0.7.4) - 2026-12-28
+
+### Other
+
+- Dedust update ([#60](https://github.com/Sild/api-clients-rs/pull/60))
+
 ## [0.7.3](https://github.com/Sild/api-clients-rs/compare/dedust_api_client-v0.7.2...dedust_api_client-v0.7.3) - 2026-09-04
 
 ### Other
