@@ -16,6 +16,8 @@ Root guidance applies to the whole workspace. Also read the crate-local
 
 - `api_clients_core` (`crates/core/`): shared HTTP executor, retry setup, and
   common error/result types.
+- `mooncx_api_client` (`crates/mooncx/`): Moon.cx v1 grouped pools, CLMM details
+  and single pages of Mempad launches.
 - `stonfi_api_client` (`crates/stonfi/`): REST wrapper for STON.fi API v1,
   including BCMM assets, factories and pools, and public export endpoints.
 - `stonks_api_client` (`crates/stonks/`): REST wrapper for Stonks public-token

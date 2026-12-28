@@ -8,6 +8,7 @@ MRs are welcome.
 
 | Service               | Client                                                   | Status      | Capabilities |
 |-----------------------|----------------------------------------------------------|-------------|--------------|
+| https://gw.moon.cx    | [mooncx_api_client](crates/mooncx)                      | Supported   | Moon.cx v1 grouped pools, CLMM details and Mempad launch pages. |
 | https://ston.fi       | [stonfi_api_client](crates/stonfi)                       | Supported   | STON.fi API v1 assets, pools, BCMM assets/factories/pools, farms, routers, swap/liquidity simulation, wallet views, stats, transactions, and public export feeds. |
 | https://app.stonks.cash | [stonks_api_client](crates/stonks)                     | Supported   | Stonks tax metadata, batch jetton metadata, and paginated Virtual Pool discovery. |
 | https://dedust.io     | [dedust_api_client](crates/dedust)                       | Supported   | DeDust asset metadata, v4 enriched pool screener and raw pool registries, suspension lists, and legacy v2 operations. |
