@@ -1,4 +1,4 @@
-//! Raw DeDust API v4 pool-registry response variants.
+//! Raw DeDust API v4 registry response variants.
 
 use crate::v4::types::{ClassicPool, CpmmPool, StablePool, UranusPool};
 use serde_derive::Deserialize;
@@ -34,4 +34,10 @@ pub enum V4Response {
     AllCpmmPools(Vec<CpmmPool>),
     /// Complete Uranus launchpad pool registry.
     AllUranusPools(Vec<UranusPool>),
+    /// Friendly TON addresses of suspended CPMM pools.
+    SuspendedCpmmPools(Vec<String>),
+    /// Friendly TON addresses of Uranus factories deploying tokens to unavailable r1 pools.
+    SuspendedUranusFactories(Vec<String>),
+    /// Friendly TON addresses of Uranus memecoins awaiting migration to r1 pools.
+    SuspendedUranusMemes(Vec<String>),
 }

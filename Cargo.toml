@@ -3,6 +3,7 @@ resolver = "2"
 
 members = [
     "crates/core",
+    "crates/mooncx",
     "crates/dedust",
     "crates/stonfi",
     "crates/stonks",

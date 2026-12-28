@@ -11,7 +11,7 @@ pub use types::*;
 
 const JSON_CONTENT_TYPE: (&str, &str) = ("content-type", "application/json");
 
-/// Executes typed requests against the DeDust API v4 pool-discovery service.
+/// Executes typed requests against the DeDust API v4 service.
 #[derive(Clone)]
 pub struct V4ApiClient {
     executor: Arc<Executor>,
@@ -69,6 +69,15 @@ impl V4ApiClient {
             V4Request::AllCpmmPools => V4Response::AllCpmmPools(self.executor.exec_get("get_pools_allcpmm").await?),
             V4Request::AllUranusPools => {
                 V4Response::AllUranusPools(self.executor.exec_get("get_pools_alluranus").await?)
+            }
+            V4Request::SuspendedCpmmPools => {
+                V4Response::SuspendedCpmmPools(self.executor.exec_get("suspended/cpmm_pools").await?)
+            }
+            V4Request::SuspendedUranusFactories => {
+                V4Response::SuspendedUranusFactories(self.executor.exec_get("suspended/uranus_factories").await?)
+            }
+            V4Request::SuspendedUranusMemes => {
+                V4Response::SuspendedUranusMemes(self.executor.exec_get("suspended/uranus_memes").await?)
             }
         };
         Ok(response)

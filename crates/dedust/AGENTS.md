@@ -3,7 +3,7 @@
 ## Scope
 
 This crate is `dedust_api_client`, a public Rust library crate that wraps the
-DeDust asset registry, API v4 pool discovery endpoints, and legacy REST API v2.
+DeDust asset registry, API v4 pool discovery and suspension lists, and legacy REST API v2.
 
 Use the repository root `AGENTS.md` first, then this file. Use the
 `rust-library-review` skill for public API, docs, package, or agent-guidance
@@ -74,6 +74,10 @@ returns no partial response on failure. Keep decimal and raw integer values as
 strings. Keep legacy v2 asset and pool operations
 available for backward compatibility, but do not recommend them for new
 registry integrations.
+
+The v4 `/suspended/*` endpoints return possibly empty lists of friendly TON
+addresses. Preserve them as `Vec<String>` and leave address conversion and
+exclusion policy to the application.
 
 Treat `POST /get_pools` as an observed DeDust web-application interface rather
 than a documented stable developer endpoint. Confirm its live wire contract

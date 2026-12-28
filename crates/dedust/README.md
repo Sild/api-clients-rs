@@ -1,7 +1,7 @@
 # dedust_api_client
 
 Thin typed wrapper for the [DeDust](https://dedust.io/) asset registry, API v4
-pool discovery endpoints, and legacy API v2.
+pool discovery and suspension lists, and legacy API v2.
 
 Use this crate when an application needs raw typed access to DeDust asset
 metadata, pool discovery/configuration, pool trades, or routing plans. The crate
@@ -50,7 +50,7 @@ println!("screened pool rows: {}", screened_page.total_count);
 ```
 
 The asset registry returns friendly TON addresses and absolute image URLs. The
-v4 endpoints return raw `workchain:hex_hash` addresses and asset strings such as
+v4 pool discovery endpoints return raw `workchain:hex_hash` addresses and asset strings such as
 `native` and `jetton:0:<hash>`. Applications own any address conversion and
 domain normalization.
 
@@ -106,6 +106,34 @@ crate does not yet expose:
 | Positions | `GET /v4/api/pools/{pool}/providers`, `GET /v4/api/pools/{pool}/liquidity_position/{wallet}` |
 | Portfolio | `GET /v4/api/portfolio/{wallet}`, `GET /v4/api/portfolio/{wallet}/earnings` |
 | Router | `GET /v4/router/assets`, `GET /v4/router/memepads-assets`, `POST /v4/router/quote`, `POST /v4/router/swap` |
+
+## API v4 Suspension Lists
+
+| Method | Endpoint | Request | Response |
+|--------|----------|---------|----------|
+| GET | /suspended/cpmm_pools | `V4Request::SuspendedCpmmPools` | `V4Response::SuspendedCpmmPools` |
+| GET | /suspended/uranus_factories | `V4Request::SuspendedUranusFactories` | `V4Response::SuspendedUranusFactories` |
+| GET | /suspended/uranus_memes | `V4Request::SuspendedUranusMemes` | `V4Response::SuspendedUranusMemes` |
+
+Each response contains a `Vec<String>` of friendly TON addresses. The lists
+identify suspended CPMM pools, Uranus factories deploying tokens to unavailable
+r1 pools, and memecoins awaiting migration to r1 pools. Convert addresses to a
+common format before comparing them with raw pool registry addresses. The
+client leaves filtering to the application.
+
+```rust,no_run
+use dedust_api_client::api_client::DedustApiClient;
+use dedust_api_client::unwrap_v4_response;
+use dedust_api_client::v4::V4Request;
+
+# async fn example() -> Result<(), Box<dyn std::error::Error>> {
+let client = DedustApiClient::builder().build()?;
+let response = client.v4.exec(V4Request::SuspendedCpmmPools).await?;
+let addresses = unwrap_v4_response!(SuspendedCpmmPools, response)?;
+println!("Suspended CPMM pools: {}", addresses.len());
+# Ok(())
+# }
+```
 
 ## Legacy API v2
 
