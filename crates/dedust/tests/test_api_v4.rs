@@ -49,6 +49,34 @@ async fn test_all_uranus_pools() -> Result<()> {
 }
 
 #[tokio::test]
+async fn test_suspended_cpmm_pools() -> Result<()> {
+    let client = init_env()?;
+    let addresses = unwrap_v4_response!(SuspendedCpmmPools, client.v4.exec(V4Request::SuspendedCpmmPools).await?)?;
+
+    assert!(addresses.iter().all(|address| address.len() == 48));
+    Ok(())
+}
+
+#[tokio::test]
+async fn test_suspended_uranus_factories() -> Result<()> {
+    let client = init_env()?;
+    let addresses =
+        unwrap_v4_response!(SuspendedUranusFactories, client.v4.exec(V4Request::SuspendedUranusFactories).await?)?;
+
+    assert!(addresses.iter().all(|address| address.len() == 48));
+    Ok(())
+}
+
+#[tokio::test]
+async fn test_suspended_uranus_memes() -> Result<()> {
+    let client = init_env()?;
+    let addresses = unwrap_v4_response!(SuspendedUranusMemes, client.v4.exec(V4Request::SuspendedUranusMemes).await?)?;
+
+    assert!(addresses.iter().all(|address| address.len() == 48));
+    Ok(())
+}
+
+#[tokio::test]
 async fn test_pools() -> Result<()> {
     let client = init_env()?;
     let params = PoolsParams::new().with_limit(1).with_sort_by("tvl".to_owned());

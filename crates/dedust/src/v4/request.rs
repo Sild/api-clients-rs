@@ -1,10 +1,10 @@
-//! Raw DeDust API v4 pool-discovery requests and parameters.
+//! Raw DeDust API v4 requests and parameters.
 
 use derive_more::From;
 use derive_setters::Setters;
 use serde_derive::Serialize;
 
-/// A registry request supported by the DeDust API v4 pool-discovery client.
+/// A registry request supported by the DeDust API v4 client.
 #[derive(Clone, From)]
 #[non_exhaustive]
 pub enum V4Request {
@@ -20,6 +20,15 @@ pub enum V4Request {
     /// Load every Uranus launchpad pool descriptor.
     #[from(skip)]
     AllUranusPools,
+    /// List suspended CPMM pools.
+    #[from(skip)]
+    SuspendedCpmmPools,
+    /// List Uranus factories deploying tokens to unavailable r1 pools.
+    #[from(skip)]
+    SuspendedUranusFactories,
+    /// List Uranus memecoins awaiting migration to r1 pools.
+    #[from(skip)]
+    SuspendedUranusMemes,
 }
 
 /// Filters, sorting, and pagination for the enriched pool screener.
